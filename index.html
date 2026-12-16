@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zaman Kırılması: Antik Mühendisler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Orbitron:wght@600;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #2c1e16 0%, #5c3d28 50%, #c8963e 100%);
+            --card-bg: rgba(25, 18, 12, 0.92);
+            --accent: #f4b41a;
+            --accent-hover: #ffd15c;
+            --text-main: #fdf6e3;
+            --text-muted: #d6c5a3;
+            --border-color: #c8963e;
+            --font-title: 'Cinzel', serif;
+            --font-body: 'Quicksand', sans-serif;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --hint-bg: rgba(52, 152, 219, 0.18);
+            --hint-border: #3498db;
+        }
+
+        body.era-renaissance {
+            --bg-gradient: linear-gradient(135deg, #1e242b 0%, #3b2f2f 50%, #8c4a27 100%);
+            --card-bg: rgba(28, 24, 22, 0.94);
+            --accent: #e67e22;
+            --accent-hover: #f39c12;
+            --text-main: #f9f3eb;
+            --text-muted: #cbbba8;
+            --border-color: #b86b35;
+            --font-title: 'Cinzel', serif;
+        }
+
+        body.era-cyber {
+            --bg-gradient: linear-gradient(135deg, #060b19 0%, #0f1c3f 50%, #1b3b6f 100%);
+            --card-bg: rgba(10, 18, 36, 0.94);
+            --accent: #00f2fe;
+            --accent-hover: #72ffff;
+            --text-main: #e6f7ff;
+            --text-muted: #8fb8de;
+            --border-color: #00a8cc;
+            --font-title: 'Orbitron', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            transition: background 0.6s ease;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 920px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+            position: relative;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: 18px;
+        }
+
+        .era-badge {
+            font-family: var(--font-title);
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.5px;
+        }
+
+        .stats-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .audio-btn {
+            background: var(--accent);
+            color: #111;
+            border: none;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: transform 0.15s, background 0.2s;
+        }
+
+        .audio-btn:hover {
+            background: var(--accent-hover);
+            transform: scale(1.04);
+        }
+
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-title {
+            font-family: var(--font-title);
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            text-align: center;
+            color: var(--accent);
+            margin-bottom: 6px;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 18px;
+            font-size: 0.98rem;
+        }
+
+        .how-to-play-box {
+            background: rgba(255, 255, 255, 0.06);
+            border-left: 4px solid var(--accent);
+            padding: 16px 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            line-height: 1.65;
+            font-size: 0.98rem;
+        }
+
+        .how-to-play-box h3 {
+            color: var(--accent);
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+
+        .eras-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .era-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .era-card .icon {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .era-card h4 {
+            color: var(--accent);
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+
+        .era-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .primary-btn {
+            display: block;
+            width: 100%;
+            max-width: 340px;
+            margin: 0 auto;
+            background: var(--accent);
+            color: #111;
+            border: none;
+            border-radius: 14px;
+            padding: 15px 24px;
+            font-family: var(--font-body);
+            font-size: 1.12rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s, background 0.2s;
+        }
+
+        .primary-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .task-tag {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-size: 1.12rem;
+            line-height: 1.6;
+            font-weight: 600;
+            margin-bottom: 18px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mechanism-stage {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .visual-sim {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            min-height: 68px;
+            margin-bottom: 14px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.28);
+            border-radius: 12px;
+        }
+
+        .sim-token {
+            font-size: 1.65rem;
+            animation: popIn 0.25s ease;
+            user-select: none;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.4); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .gear-spin {
+            display: inline-block;
+            font-size: 2.6rem;
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .slider-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .value-display {
+            font-family: var(--font-title);
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--accent);
+            background: rgba(0, 0, 0, 0.4);
+            padding: 6px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stepper-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .step-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            font-size: 1.3rem;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .step-btn:active {
+            transform: scale(0.94);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent);
+            height: 10px;
+            cursor: pointer;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .choice-tile {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            padding: 14px 10px;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .choice-tile.selected {
+            border-color: var(--accent);
+            background: rgba(244, 180, 26, 0.22);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .toggle-nodes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .node-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            background: rgba(231, 76, 60, 0.22);
+            color: var(--text-main);
+            font-size: 1.35rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .node-btn.active {
+            background: rgba(46, 204, 113, 0.35);
+            border-color: var(--success);
+            transform: scale(1.06);
+        }
+
+        .multi-slider-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            text-align: left;
+        }
+
+        .sub-slider {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .sub-slider label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .hint-btn {
+            background: var(--hint-bg);
+            color: #7cc4fa;
+            border: 1px solid var(--hint-border);
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.96rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .hint-btn:hover {
+            background: rgba(52, 152, 219, 0.32);
+        }
+
+        .submit-btn {
+            background: var(--accent);
+            color: #111;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 26px;
+            font-family: var(--font-body);
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.15s, background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .hint-box {
+            display: none;
+            margin-top: 14px;
+            background: var(--hint-bg);
+            border-left: 4px solid var(--hint-border);
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .hint-box.visible {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-box {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 14px;
+            line-height: 1.55;
+            font-size: 0.98rem;
+        }
+
+        .feedback-box.correct {
+            display: block;
+            background: rgba(46, 204, 113, 0.18);
+            border: 1px solid var(--success);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-box.wrong {
+            display: block;
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid var(--danger);
+            animation: shake 0.35s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .next-btn {
+            margin-top: 12px;
+            background: #fff;
+            color: #111;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-family: var(--font-body);
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .center-card {
+            text-align: center;
+            padding: 16px 8px;
+        }
+
+        .big-icon {
+            font-size: 3.6rem;
+            margin-bottom: 10px;
+        }
+
+        .summary-stats {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+
+        .summary-box {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px 22px;
+            min-width: 140px;
+        }
+
+        .summary-box span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .summary-box strong {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 16px; }
+            .question-text { font-size: 1rem; padding: 12px; }
+            .node-btn { width: 46px; height: 46px; font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <div class="era-badge" id="eraTitle">⏳ ZAMAN KIRILMASI</div>
+        <div class="stats-group">
+            <div class="stat-pill" id="livesPill">⚡ Enerji: <span id="livesCount">3</span>/3</div>
+            <div class="stat-pill">🏆 Puan: <span id="scoreCount">0</span></div>
+            <button class="audio-btn" id="musicToggleBtn" onclick="toggleMusic()">🔇 Dönem Müziği: Kapalı</button>
+        </div>
+    </div>
+
+    <!-- BAŞLANGIÇ EKRANI -->
+    <div class="screen active" id="introScreen">
+        <h1 class="game-title">Zaman Kırılması: Antik Mühendisler</h1>
+        <p class="subtitle">7. Sınıf Matematik — Oran ve Orantı Macerası (M.7.1.4)</p>
+
+        <div class="how-to-play-box">
+            <h3>📜 Nasıl Oynanır?</h3>
+            <p>
+                Zaman makinenin çekirdek kristali parçalandı ve seni tarihin üç farklı dönemine savurdu! Günümüze dönebilmek için <strong>Antik Mısır</strong>’da piramit rampalarını kurmalı, <strong>Rönesans Floransa’sında</strong> Da Vinci’nin dişli çark makinelerini çalıştırmalı ve <strong>2150 Uzay Kolonisi</strong>’nin enerji kalkanlarını aktif etmelisin. Her çağda karşına 15 soruluk mühendislik havuzundan rastgele seçilen <strong>5 interaktif görev</strong> çıkacak. Sürgüleri kaydırarak, vanaları açarak ve çarkları seçerek mekanizmaları çalıştır. Takıldığın yerde <strong>Mimarın Eskiz Defteri (İpucu)</strong> butonunu kullanabilirsin; ancak dikkatli ol, <strong>3 Zaman Enerjisi</strong> hakkın var ve yanlış hesaplamalar mekanizmaları bozarak enerji kaybetmene yol açar!
+            </p>
+        </div>
+
+        <div class="eras-preview">
+            <div class="era-card">
+                <div class="icon">🏛️</div>
+                <h4>1. Çağ: Antik Mısır</h4>
+                <p>Birim Oran ve Doğru Orantı<br>(Ney & Ud Fon Müziği)</p>
+            </div>
+            <div class="era-card">
+                <div class="icon">⚙️</div>
+                <h4>2. Çağ: Rönesans Floransa</h4>
+                <p>Ters Orantı ve Çarklar<br>(Klavsen & Lavta Fon Müziği)</p>
+            </div>
+            <div class="era-card">
+                <div class="icon">🚀</div>
+                <h4>3. Çağ: Siber Gelecek 2150</h4>
+                <p>Ölçek, Doğru ve Ters Orantı<br>(Siber Ambient Fon Müziği)</p>
+            </div>
+        </div>
+
+        <button class="primary-btn" onclick="startGame()">🚀 Zaman Yolculuğunu Başlat</button>
+    </div>
+
+    <!-- OYUN EKRANI -->
+    <div class="screen" id="gameScreen">
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="task-header">
+            <span class="task-tag" id="taskCounter">Görev 1 / 5</span>
+            <span class="task-tag" id="mechanicBadge">Mekanizma</span>
+        </div>
+
+        <div class="question-text" id="questionText"></div>
+
+        <div class="mechanism-stage" id="mechanismStage"></div>
+
+        <div class="action-row">
+            <button class="hint-btn" id="hintBtn" onclick="showHint()">📐 Mimarın Eskiz Defteri (İpucu)</button>
+            <button class="submit-btn" id="submitBtn" onclick="checkAnswer()">⚙️ Mekanizmayı Çalıştır</button>
+        </div>
+
+        <div class="hint-box" id="hintBox"></div>
+        <div class="feedback-box" id="feedbackBox"></div>
+    </div>
+
+    <!-- ÇAĞ GEÇİŞ EKRANI -->
+    <div class="screen" id="transitionScreen">
+        <div class="center-card">
+            <div class="big-icon" id="transIcon">✨</div>
+            <h2 class="game-title" id="transTitle">Çağ Tamamlandı!</h2>
+            <p class="subtitle" id="transDesc" style="max-width: 600px; margin: 12px auto 22px; line-height: 1.6;"></p>
+            <button class="primary-btn" id="transNextBtn" onclick="proceedNextEra()">Sonraki Çağa Işınlan ➔</button>
+        </div>
+    </div>
+
+    <!-- FİNAL / OYUN SONU EKRANI -->
+    <div class="screen" id="endScreen">
+        <div class="center-card">
+            <div class="big-icon" id="endIcon">🏆</div>
+            <h2 class="game-title" id="endTitle">Zaman Kristali Onarıldı!</h2>
+            <p class="subtitle" id="endDesc" style="max-width: 620px; margin: 10px auto 18px; line-height: 1.6;"></p>
+            <div class="summary-stats">
+                <div class="summary-box">
+                    <span>Toplam Puan</span>
+                    <strong id="finalScore">0</strong>
+                </div>
+                <div class="summary-box">
+                    <span>Doğru Görev</span>
+                    <strong id="finalCorrect">0 / 15</strong>
+                </div>
+                <div class="summary-box">
+                    <span>Kalan Enerji</span>
+                    <strong id="finalLives">3</strong>
+                </div>
+            </div>
+            <button class="primary-btn" onclick="startGame()">🔄 Farklı Sorularla Yeniden Oyna</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ==========================================
+// 1. WEB AUDIO API - DÖNEME ÖZGÜ SÖZSÜZ MÜZİK & EFEKT MOTORU
+// ==========================================
+let audioCtx = null;
+let isMusicPlaying = false;
+let musicInterval = null;
+let currentEraIndex = 0;
+let stepTick = 0;
+
+function initAudio() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+}
+
+function playTone(freq, type, duration, vol = 0.08, delay = 0) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(vol, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+}
+
+function playDrum(freqStart, freqEnd, duration, vol = 0.12) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freqStart, now);
+    osc.frequency.exponentialRampToValueAtTime(freqEnd, now + duration);
+
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration);
+}
+
+function playSfx(kind) {
+    initAudio();
+    if (kind === 'click') {
+        playTone(520, 'triangle', 0.08, 0.06);
+    } else if (kind === 'correct') {
+        playTone(523.25, 'triangle', 0.18, 0.12, 0);
+        playTone(659.25, 'triangle', 0.18, 0.12, 0.1);
+        playTone(783.99, 'triangle', 0.35, 0.14, 0.2);
+    } else if (kind === 'wrong') {
+        playTone(220, 'sawtooth', 0.22, 0.11, 0);
+        playTone(165, 'sawtooth', 0.35, 0.12, 0.15);
+    } else if (kind === 'era') {
+        [440, 554.37, 659.25, 880].forEach((f, i) => playTone(f, 'sine', 0.3, 0.1, i * 0.12));
+    }
+}
+
+function startEraMusic() {
+    stopMusicLoop();
+    if (!isMusicPlaying) return;
+    initAudio();
+    stepTick = 0;
+
+    const eraConfigs = [
+        {
+            tempoMs: 420,
+            scale: [146.83, 155.56, 196.00, 220.00, 233.08, 293.66, 311.13, 392.00]
+        },
+        {
+            tempoMs: 310,
+            scale: [220.00, 246.94, 261.63, 293.66, 329.63, 349.23, 415.30, 440.00]
+        },
+        {
+            tempoMs: 260,
+            scale: [130.81, 155.56, 196.00, 233.08, 261.63, 311.13, 392.00, 466.16]
+        }
+    ];
+
+    const cfg = eraConfigs[currentEraIndex] || eraConfigs[0];
+
+    musicInterval = setInterval(() => {
+        if (!isMusicPlaying) return;
+        const idx = (stepTick * 3 + (stepTick % 2)) % cfg.scale.length;
+        const note = cfg.scale[idx];
+
+        if (currentEraIndex === 0) {
+            playTone(note, 'sine', 0.75, 0.055);
+            if (stepTick % 2 === 0) playTone(note * 0.5, 'triangle', 0.35, 0.045);
+            if (stepTick % 2 === 0) playDrum(110, 48, 0.25, 0.09);
+        } else if (currentEraIndex === 1) {
+            playTone(note, 'triangle', 0.32, 0.06);
+            if (stepTick % 2 === 1) {
+                const harmony = cfg.scale[(idx + 2) % cfg.scale.length];
+                playTone(harmony, 'sine', 0.35, 0.045);
+            }
+        } else {
+            playTone(note, 'sine', 0.55, 0.05);
+            if (stepTick % 4 === 0) playTone(65.41, 'triangle', 0.9, 0.06);
+            if (stepTick % 2 === 0) playDrum(90, 35, 0.18, 0.06);
+        }
+        stepTick++;
+    }, cfg.tempoMs);
+}
+
+function stopMusicLoop() {
+    if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+    }
+}
+
+function toggleMusic() {
+    initAudio();
+    isMusicPlaying = !isMusicPlaying;
+    const btn = document.getElementById('musicToggleBtn');
+    if (isMusicPlaying) {
+        btn.textContent = '🔊 Dönem Müziği: Açık';
+        startEraMusic();
+    } else {
+        btn.textContent = '🔇 Dönem Müziği: Kapalı';
+        stopMusicLoop();
+    }
+}
+
+// ==========================================
+// 2. 45 SORULUK KADEMELİ SORU HAVUZU (3 ÇAĞ x 15 SORU)
+// ==========================================
+const QUESTION_POOLS = [
+    [
+        {
+            title: "Piramit Taşı Çekme",
+            type: "nodes",
+            maxNodes: 12,
+            iconOn: "👷",
+            iconOff: "⬜",
+            unit: "işçi",
+            question: "3 işçi 120 kg ağırlığındaki kireç taşını çekebiliyor. 320 kg'lık granit bloğu çekmek için platforma toplam kaç işçi yerleştirmelisin?",
+            answer: 8,
+            hint: "Önce 1 işçinin kaç kg taş çekebildiğini (120 ÷ 3) bulmayı dene.",
+            feedbackOk: "Harika! 1 işçi 40 kg çekebildiği için 320 ÷ 40 = 8 işçi granit bloğu başarıyla yukarı çekti.",
+            feedbackBad: "Platform kaydı! 1 işçi 40 kg çekiyorsa, 320 kg için 320 ÷ 40 = 8 işçi yerleştirmeliydin."
+        },
+        {
+            title: "Piramit Harcı Karışımı",
+            type: "slider",
+            min: 0, max: 30, step: 1, initial: 5,
+            unit: "Litre Su",
+            token: "💧",
+            question: "Sağlam harç için her 4 ölçek kuma 3 litre su katılıyor. Kazandaki 20 ölçek kum için su vanası sürgüsünü kaç litreye getirmelisin?",
+            answer: 15,
+            hint: "Kum miktarı başlangıçtakinin kaç katına çıktıysa su miktarı da aynı katına çıkmalıdır.",
+            feedbackOk: "Mükemmel kıvam! Kum 5 katına (4'ten 20'ye) çıktığı için su da 5 katına (3 × 5 = 15 L) çıkarıldı.",
+            feedbackBad: "Harç kıvamı tutmadı! Kum 5 katına (4'ten 20'ye) çıktığı için su da 5 katına (3 × 5 = 15 L) çıkmalıydı."
+        },
+        {
+            title: "Hiyeroglif Kapı Şifresi",
+            type: "slider",
+            min: 1, max: 30, step: 1, initial: 6,
+            unit: "x Değeri",
+            token: "🏺",
+            question: "Tapınak kapısındaki (x / 18) = (5 / 6) orantısının sağlanması için taş silindiri hangi sayıya getirmelisin?",
+            answer: 15,
+            hint: "Paydalar arasındaki kat ilişkisini (6'dan 18'e) incele.",
+            feedbackOk: "Taş kilit açıldı! 18 sayısı 6'nın 3 katı olduğu için x değeri de 5'in 3 katı olan 15'tir.",
+            feedbackBad: "Kilit dönmedi! 18 sayısı 6'nın 3 katı olduğu için x değeri de 5'in 3 katı olan 15 olmalıydı."
+        },
+        {
+            title: "Çöl Kervanı Su İkmali",
+            type: "slider",
+            min: 50, max: 250, step: 10, initial: 80,
+            unit: "Litre Su",
+            token: "🐪",
+            question: "Bir deve kervanı 4 günde 60 litre su tüketiyor. 10 günlük çöl yolculuğu için ambara kaç litre su yüklemelisin?",
+            answer: 150,
+            hint: "Önce kervanın 1 günde tükettiği su miktarını (60 ÷ 4) hesapla.",
+            feedbackOk: "Kervan yola hazır! Günlük tüketim 15 L olduğundan 10 günde 15 × 10 = 150 L su gerekir.",
+            feedbackBad: "Su yetersiz kaldı! Günlük tüketim 60 ÷ 4 = 15 L olduğundan, 10 günde 15 × 10 = 150 L su gerekir."
+        },
+        {
+            title: "Firavun Hazinesi Terazisi",
+            type: "choices",
+            options: [490, 560, 630, 700],
+            unit: "gram",
+            token: "⚖️",
+            question: "5 özdeş altın külçe 350 gram geliyorsa, 9 altın külçeyi dengelemek için karşı kefeye kaç gramlık ağırlık koymalısın?",
+            answer: 630,
+            hint: "1 altın külçenin kaç gram olduğunu bulup 9 ile çarp.",
+            feedbackOk: "Terazi tam dengede! 1 külçe 70 gramdır; 9 × 70 = 630 gram ağırlık kefeyi dengeledi.",
+            feedbackBad: "Terazi dengelenmedi! 1 külçe 70 gramdır; 9 × 70 = 630 gram koymalıydın."
+        },
+        {
+            title: "Nil Nehri Sulama Kanalı",
+            type: "slider",
+            min: 4, max: 25, step: 1, initial: 8,
+            unit: "Dakika",
+            token: "🌊",
+            question: "Su dolabı 6 dakikada 42 kova su boşaltıyor. Tarlaya 98 kova su aktarmak için dolap kaç dakika çalışmalıdır?",
+            answer: 14,
+            hint: "Dolabın 1 dakikada kaç kova su boşalttığını (42 ÷ 6) bul.",
+            feedbackOk: "Tarla sulandı! Dakikada 7 kova su aktığı için 98 ÷ 7 = 14 dakika yeterlidir.",
+            feedbackBad: "Tarla susuz kaldı! Dakikada 7 kova su akıyorsa, 98 ÷ 7 = 14 dakika çalışmalıydı."
+        },
+        {
+            title: "Papirüs Atölyesi",
+            type: "nodes",
+            maxNodes: 15,
+            iconOn: "📜",
+            iconOff: "⬜",
+            unit: "metre kamış",
+            question: "Kâtipler 8 metre kamıştan 12 rulo papirüs üretiyor. 18 rulo papirüs elde etmek için kaç metre kamış gerekir?",
+            answer: 12,
+            hint: "12 rulodan 18 ruloya çıkarken miktar 1,5 katına çıkıyor.",
+            feedbackOk: "Üretim tamam! 8/12 = x/18 orantısında 18 rulo için 12 metre kamış gerekir.",
+            feedbackBad: "Kamış yetmedi! 8/12 = x/18 orantısında çapraz çarpım yapıldığında x = 12 metre bulunur."
+        },
+        {
+            title: "Obelisk Gölge Ölçümü",
+            type: "slider",
+            min: 5, max: 25, step: 1, initial: 8,
+            unit: "Metre Gölge",
+            token: "📐",
+            question: "Aynı saatte 2 metrelik bir direğin gölgesi 3 metre ölçülüyorsa, 10 metrelik dikilitaşın gölgesi kaç metre olur?",
+            answer: 15,
+            hint: "Nesne boyu kaç katına çıktıysa gölge boyu da o katına çıkar.",
+            feedbackOk: "Doğru ölçüm! Boy 5 katına (2'den 10'a) çıktığı için gölge de 3 × 5 = 15 m olur.",
+            feedbackBad: "Gölge işareti hatalı! Boy 5 katına (2'den 10'a) çıktığı için gölge de 3 × 5 = 15 m olmalıydı."
+        },
+        {
+            title: "Taş Kesim Ocağı",
+            type: "nodes",
+            maxNodes: 15,
+            iconOn: "🧱",
+            iconOff: "⬜",
+            unit: "taş blok",
+            question: "Bir taş ustası 15 dakikada 3 blok kesebiliyor. 1 saatte (60 dakika) toplam kaç blok kesebilir?",
+            answer: 12,
+            hint: "1 saatin içinde kaç tane 15 dakika olduğunu düşün.",
+            feedbackOk: "Harika! 60 dakika, 15 dakikanın 4 katı olduğu için 3 × 4 = 12 blok kesildi.",
+            feedbackBad: "Süre doldu! 60 dakika, 15 dakikanın 4 katı olduğu için 3 × 4 = 12 blok kesilir."
+        },
+        {
+            title: "Tapınak Sütun Dizilimi",
+            type: "slider",
+            min: 4, max: 24, step: 2, initial: 6,
+            unit: "Sütun",
+            token: "🏛️",
+            question: "Her 5 metrelik koridora 2 sütun dikiliyor. 35 metrelik giriş koridoruna toplam kaç sütun dikilmelidir?",
+            answer: 14,
+            hint: "35 metrenin içinde kaç tane 5 metrelik bölüm var?",
+            feedbackOk: "Mimari kusursuz! 35 ÷ 5 = 7 bölüm vardır; 7 × 2 = 14 sütun dikildi.",
+            feedbackBad: "Mimari plan bozuldu! 35 ÷ 5 = 7 bölüm vardır; her bölümde 2 sütundan 7 × 2 = 14 sütun gerekir."
+        },
+        {
+            title: "Nil Taşkın Havuzu",
+            type: "choices",
+            options: [170, 194, 204, 224],
+            unit: "m³ su",
+            token: "💧",
+            question: "Tahliye kanalı 5 dakikada 85 metreküp su akıtıyor. 12 dakikada kaç metreküp su akıtır?",
+            answer: 204,
+            hint: "Önce 1 dakikada akan su miktarını (85 ÷ 5) bul.",
+            feedbackOk: "Kanal dengelendi! Dakikada 17 m³ su akıyorsa 12 × 17 = 204 m³ su akıtılır.",
+            feedbackBad: "Kanal taştı! Dakikada 17 m³ su akıyorsa 12 × 17 = 204 m³ su akıtılır."
+        },
+        {
+            title: "Kraliyet Teknesi Kürekçileri",
+            type: "slider",
+            min: 3, max: 18, step: 1, initial: 5,
+            unit: "Saat",
+            token: "⛵",
+            question: "Firavun kadırgası sabit hızla 3 saatte 27 km yol alıyor. 81 km uzaklıktaki tapınağa kaç saatte ulaşır?",
+            answer: 9,
+            hint: "81 km, 27 km'nin kaç katıdır?",
+            feedbackOk: "Tam vaktinde! Kadırga saatte 9 km gidiyorsa 81 ÷ 9 = 9 saatte tapınağa ulaşır.",
+            feedbackBad: "Rota gecikti! Kadırga saatte 9 km gidiyorsa 81 ÷ 9 = 9 saatte ulaşır."
+        },
+        {
+            title: "Firavun Heykeli Boyama",
+            type: "nodes",
+            maxNodes: 18,
+            iconOn: "🏺",
+            iconOff: "⬜",
+            unit: "kavanoz boya",
+            question: "18 metrekarelik duvar yüzeyi için 6 kavanoz altın boyası kullanılıyor. 45 metrekarelik yüzey için kaç kavanoz boya gerekir?",
+            answer: 15,
+            hint: "1 kavanoz boyanın kaç metrekare alan boyadığını (18 ÷ 6) hesapla.",
+            feedbackOk: "Heykel parlıyor! 1 kavanoz 3 m² boyuyorsa, 45 ÷ 3 = 15 kavanoz boya gerekir.",
+            feedbackBad: "Boya yetmedi! 1 kavanoz 3 m² boyuyorsa, 45 ÷ 3 = 15 kavanoz gerekir."
+        },
+        {
+            title: "Tahıl Ambarı Çuvalları",
+            type: "choices",
+            options: [400, 420, 440, 480],
+            unit: "kg",
+            token: "🌾",
+            question: "7 çuval buğday toplam 280 kg gelmektedir. Kervana yüklenecek 11 çuval buğday kaç kg gelir?",
+            answer: 440,
+            hint: "Önce 1 çuval buğdayın kütlesini (280 ÷ 7) bul.",
+            feedbackOk: "Ambar kaydı doğru! 1 çuval 40 kg ise 11 × 40 = 440 kg gelir.",
+            feedbackBad: "Yük dengesi şaştı! 1 çuval 40 kg ise 11 × 40 = 440 kg gelir."
+        },
+        {
+            title: "Güneş Saati Gölge Açısı",
+            type: "slider",
+            min: 10, max: 60, step: 5, initial: 15,
+            unit: "Derece (°)",
+            token: "☀️",
+            question: "Güneş saati her 20 dakikada 5 derece gölge kayması gösteriyor. 2 saatte (120 dakika) kaç derece kayma olur?",
+            answer: 30,
+            hint: "120 dakikanın içinde kaç tane 20 dakika olduğunu bul.",
+            feedbackOk: "Zaman doğru ölçüldü! 120 ÷ 20 = 6 dilim vardır; 6 × 5 = 30 derece kayar.",
+            feedbackBad: "Zaman ayarı bozuldu! 120 ÷ 20 = 6 dilim vardır; 6 × 5 = 30 derece kayar."
+        }
+    ],
+    [
+        {
+            title: "Da Vinci Dişli Çarkı",
+            type: "choices",
+            options: [10, 20, 80, 160],
+            unit: "dişli çark",
+            gear: true,
+            question: "40 dişli ana çark dakikada 15 tur dönüyor. Yan milin dakikada 60 tur dönmesi için kaç dişli çark takmalısın?",
+            answer: 10,
+            hint: "Hızın artması için çarkın küçülmesi (diş sayısının azalması) gerekir. Ters orantı kur!",
+            feedbackOk: "Çarklar kusursuz dönüyor! Hız 4 katına çıktığı için diş sayısı 4'te 1'ine (40 ÷ 4 = 10) indi.",
+            feedbackBad: "Çark sıkıştı! Doğru orantı kurma; hız 4 katına çıktığı için diş sayısı 4'te 1'ine (40 ÷ 4 = 10) inmeliydi."
+        },
+        {
+            title: "Atölye Soğutma Havuzu",
+            type: "nodes",
+            maxNodes: 10,
+            iconOn: "🟢",
+            iconOff: "🔴",
+            unit: "açık vana",
+            question: "Özdeş 2 musluk havuzu 18 saatte dolduruyor. Havuzun 6 saatte dolması için toplam kaç vanayı yeşil (açık) konuma getirmelisin?",
+            answer: 6,
+            hint: "Süre 3'te 1'ine iniyorsa çalışan musluk sayısı kaç katına çıkmalıdır?",
+            feedbackOk: "Havuz tam vaktinde doldu! 2 × 18 = 36 birimlik havuz 6 saatte dolması için 36 ÷ 6 = 6 vana açıldı.",
+            feedbackBad: "Havuz dolmadı! 2 × 18 = 36 birimlik havuzun 6 saatte dolması için 36 ÷ 6 = 6 musluk açılmalıydı."
+        },
+        {
+            title: "Mancınık Kurulum Ekibi",
+            type: "slider",
+            min: 4, max: 30, step: 1, initial: 15,
+            unit: "Gün",
+            token: "📅",
+            question: "6 usta savunma mekanizmasını 20 günde kuruyor. Usta sayısı 10'a çıkarsa aynı iş kaç günde biter?",
+            answer: 12,
+            hint: "Usta sayısı ile gün sayısının çarpımı (toplam iş) sabit kalmalıdır.",
+            feedbackOk: "Planlama harika! Toplam iş 6 × 20 = 120 birimdir; 10 usta 120 ÷ 10 = 12 günde bitirir.",
+            feedbackBad: "Takvim şaştı! Toplam iş 6 × 20 = 120 birimdir; 10 usta 120 ÷ 10 = 12 günde bitirir."
+        },
+        {
+            title: "Kaldıraç Denge Kirişi",
+            type: "slider",
+            min: 1, max: 12, step: 1, initial: 3,
+            unit: "Birim Uzaklık",
+            token: "⚖️",
+            question: "Merkezden 4 birim uzaktaki 30 kg'lık yükü dengelemek için 20 kg'lık ağırlığı merkezden kaç birim uzağa koymalısın?",
+            answer: 6,
+            hint: "Ağırlık azaldığı için denge noktasından uzaklık artmalıdır (Ağırlık × Uzaklık = Sabit).",
+            feedbackOk: "Kiriş dengede! 30 × 4 = 120 olduğundan, 20 kg'lık yük 120 ÷ 20 = 6 birim uzağa yerleştirildi.",
+            feedbackBad: "Kaldıraç devrildi! 30 × 4 = 120 olduğundan, 20 kg'lık yükü 120 ÷ 20 = 6 birim uzağa koymalıydın."
+        },
+        {
+            title: "Kule Vinci Makarası",
+            type: "slider",
+            min: 10, max: 30, step: 1, initial: 12,
+            unit: "Dakika",
+            token: "⏱️",
+            question: "Bir yükü 12 işçi 15 dakikada yukarı çekiyor. İşçilerden 3'ü ayrılırsa kalan işçiler yükü kaç dakikada çeker?",
+            answer: 20,
+            hint: "Önce kalan işçi sayısını (12 - 3 = 9) bul, sonra ters orantı kur.",
+            feedbackOk: "Yük güvenle yukarıda! 12 × 15 = 180 iş birimi, kalan 9 işçi tarafından 180 ÷ 9 = 20 dakikada tamamlandı.",
+            feedbackBad: "Halat gerildi! 12 × 15 = 180 iş birimi, kalan 9 işçi tarafından 180 ÷ 9 = 20 dakikada tamamlanır."
+        },
+        {
+            title: "Matbaa Baskı Presi",
+            type: "nodes",
+            maxNodes: 10,
+            iconOn: "🖨️",
+            iconOff: "⬜",
+            unit: "makine",
+            question: "4 baskı makinesi kitapları 12 günde basıyor. Aynı baskının 8 günde bitmesi için toplam kaç makine çalışmalıdır?",
+            answer: 6,
+            hint: "Gün sayısı azaldığı için makine sayısı artmalıdır.",
+            feedbackOk: "Baskı yetişti! 4 × 12 = 48 iş günü; 8 günde bitmesi için 48 ÷ 8 = 6 makine çalıştırıldı.",
+            feedbackBad: "Sipariş gecikti! 4 × 12 = 48 iş günü; 8 günde bitmesi için 48 ÷ 8 = 6 makine gerekir."
+        },
+        {
+            title: "Floransa Sur Nöbeti",
+            type: "slider",
+            min: 6, max: 24, step: 1, initial: 18,
+            unit: "Gün",
+            token: "🛡️",
+            question: "Kaledeki 30 muhafıza 16 gün yetecek erzak var. Kaleye 10 muhafız daha gelirse erzak kaç gün yeter?",
+            answer: 12,
+            hint: "Toplam muhafız sayısı 40 oldu; kişi sayısı artınca erzakın yeteceği gün azalır.",
+            feedbackOk: "Erzak planı doğru! 30 × 16 = 480 porsiyon erzak, 40 muhafıza 480 ÷ 40 = 12 gün yeter.",
+            feedbackBad: "Erzak erken tükendi! 30 × 16 = 480 porsiyon erzak, 40 muhafıza 480 ÷ 40 = 12 gün yeter."
+        },
+        {
+            title: "Su Değirmeni Çarkları",
+            type: "slider",
+            min: 2, max: 20, step: 1, initial: 5,
+            unit: "Tur",
+            gear: true,
+            question: "Birbirine bağlı iki çarktan büyük olan 45 dişli, küçük olan 15 dişlidir. Büyük çark 4 tur dönerse küçük çark kaç tur döner?",
+            answer: 12,
+            hint: "Küçük çarkın diş sayısı 3'te 1'i olduğu için 3 kat daha hızlı döner.",
+            feedbackOk: "Değirmen çalışıyor! 45 × 4 = 180 diş dönüşü için 15 dişli çark 180 ÷ 15 = 12 tur atar.",
+            feedbackBad: "Değirmen durdu! 45 × 4 = 180 diş dönüşü için 15 dişli çark 180 ÷ 15 = 12 tur atar."
+        },
+        {
+            title: "Kubbe Boyama İskelesi",
+            type: "nodes",
+            maxNodes: 10,
+            iconOn: "🎨",
+            iconOff: "⬜",
+            unit: "ek ressam",
+            question: "8 ressam katedral tavanını 9 günde boyuyor. Aynı işin 6 günde bitmesi için ekibe kaç ressam DAHA katılmalıdır?",
+            answer: 4,
+            hint: "Önce toplam kaç ressam gerektiğini bul, sonra başlangıçtaki 8 ressamı çıkar!",
+            feedbackOk: "Harika dikkat! Toplam 12 ressam gerekir; başlangıçta 8 ressam olduğu için 12 - 8 = 4 ressam daha katıldı.",
+            feedbackBad: "Dikkat! Toplam 12 ressam gerekir (72 ÷ 6 = 12), ancak soru kaç ressam DAHA katılacağını soruyordu: 12 - 8 = 4."
+        },
+        {
+            title: "Uçan Makine Test Uçuşu",
+            type: "choices",
+            options: [45, 70, 80, 90],
+            unit: "km/sa",
+            token: "🪽",
+            question: "Test aracı saatte 60 km hızla vadiyi 4 saatte geçiyor. Aynı yolu 3 saatte geçmesi için hızı saatte kaç km olmalıdır?",
+            answer: 80,
+            hint: "Yolun uzunluğunu (Hız × Zaman) sabit tut.",
+            feedbackOk: "Başarılı uçuş! Mesafe 60 × 4 = 240 km'dir; 3 saatte almak için 240 ÷ 3 = 80 km/sa hız gerekir.",
+            feedbackBad: "Süre aşıldı! Mesafe 60 × 4 = 240 km'dir; 3 saatte almak için 240 ÷ 3 = 80 km/sa hız gerekir."
+        },
+        {
+            title: "Bronz Döküm Ocağı",
+            type: "slider",
+            min: 10, max: 32, step: 1, initial: 20,
+            unit: "Dakika",
+            token: "🔥",
+            question: "3 körük ocağı 24 dakikada erime sıcaklığına getiriyor. 4 körük aynı anda çalıştırılırsa ocak kaç dakikada ısınır?",
+            answer: 18,
+            hint: "Körük sayısı ile ısınma süresinin çarpımı sabit kalmalıdır (3 × 24).",
+            feedbackOk: "Bronz eridi! 3 × 24 = 72; 4 körük çalıştığında 72 ÷ 4 = 18 dakikada ısınır.",
+            feedbackBad: "Isı ayarı şaştı! 3 × 24 = 72; 4 körük çalıştığında 72 ÷ 4 = 18 dakikada ısınır."
+        },
+        {
+            title: "Ponte Vecchio Köprü Onarımı",
+            type: "choices",
+            options: [18, 20, 24, 30],
+            unit: "taş ustası",
+            token: "🌉",
+            question: "15 taş ustası köprüyü 8 haftada onarıyor. Onarımın 5 haftada bitmesi için toplam kaç usta çalışmalıdır?",
+            answer: 24,
+            hint: "Toplam iş gücü 15 × 8 = 120 usta-haftadır.",
+            feedbackOk: "Köprü açıldı! 120 ÷ 5 = 24 taş ustası ile onarım 5 haftada tamamlandı.",
+            feedbackBad: "Köprü yetişmedi! 120 ÷ 5 = 24 usta çalışmalıydı."
+        },
+        {
+            title: "Saat Kulesi Sarkacı",
+            type: "slider",
+            min: 10, max: 45, step: 1, initial: 15,
+            unit: "Tur/dk",
+            gear: true,
+            question: "Dakikada 20 tur dönen 36 dişli çark, 24 dişli çarka bağlıdır. 24 dişli çark dakikada kaç tur döner?",
+            answer: 30,
+            hint: "Diş sayısı × Tur sayısı çarpımlarını birbirine eşitle (36 × 20 = 24 × ?).",
+            feedbackOk: "Saat tam ayarında! 36 × 20 = 720; 720 ÷ 24 = 30 tur döner.",
+            feedbackBad: "Saat geri kaldı! 36 × 20 = 720; 720 ÷ 24 = 30 tur dönmeliydi."
+        },
+        {
+            title: "Atölye Mum Stoğu",
+            type: "slider",
+            min: 10, max: 30, step: 1, initial: 12,
+            unit: "Gün",
+            token: "🕯️",
+            question: "Gece çalışan 14 çırağa 15 gün yetecek mum var. Çıraklardan 4'ü izin alırsa kalan mumlar kaç gün yeter?",
+            answer: 21,
+            hint: "Kalan çırak sayısı 14 - 4 = 10 kişidir. Kişi azalınca mumların yeteceği gün artar.",
+            feedbackOk: "Stok hesabı doğru! 14 × 15 = 210 mum-gün; 10 çırağa 210 ÷ 10 = 21 gün yeter.",
+            feedbackBad: "Mum hesabı yanlış! 14 × 15 = 210 mum-gün; 10 çırağa 210 ÷ 10 = 21 gün yeter."
+        },
+        {
+            title: "Kütüphane El Yazması",
+            type: "nodes",
+            maxNodes: 15,
+            iconOn: "✒️",
+            iconOff: "⬜",
+            unit: "kâtip",
+            question: "9 kâtip bir ansiklopediyi 16 günde kopyalıyor. İşin 12 günde tamamlanması için toplam kaç kâtip gereklidir?",
+            answer: 12,
+            hint: "9 × 16 çarpımını 12 güne bölerek gereken kâtip sayısını bul.",
+            feedbackOk: "Ansiklopedi tamamlandı! 9 × 16 = 144; 144 ÷ 12 = 12 kâtip ile iş bitti.",
+            feedbackBad: "Kopyalama bitmedi! 9 × 16 = 144; 144 ÷ 12 = 12 kâtip gerekir."
+        }
+    ],
+    [
+        {
+            title: "Holografik Harita Ölçeği",
+            type: "slider",
+            min: 2, max: 25, step: 1, initial: 6,
+            unit: "Litre Plazma Yakıt",
+            token: "🛸",
+            question: "Ölçeği 1 : 500.000 olan haritada iki üs arası 6 cm'dir. Dron her 10 km'de 4 L yakıt yaktığına göre depoya kaç L yakıt koymalısın?",
+            answer: 12,
+            hint: "6 × 500.000 cm'yi km'ye çevir (5 sıfır sil), sonra yakıt oranını kur.",
+            feedbackOk: "Rota tamam! 6 × 500.000 cm = 30 km eder. Her 10 km'de 4 L yakıttan 30 km'de 12 L yakıt yüklendi.",
+            feedbackBad: "Yakıt bitti! 6 × 500.000 cm = 30 km eder. Her 10 km'de 4 L yakıttan 30 km'de 12 L gerekir."
+        },
+        {
+            title: "Çoklu Reaktör Dağıtımı",
+            type: "multi",
+            sliders: [
+                { label: "🛡️ Kalkan (3k)", min: 20, max: 140, step: 10, initial: 40, answer: 60 },
+                { label: "⚡ Lazer (4k)", min: 20, max: 140, step: 10, initial: 40, answer: 80 },
+                { label: "🚀 Motor (5k)", min: 20, max: 140, step: 10, initial: 40, answer: 100 }
+            ],
+            question: "240 MW enerji; Kalkan, Lazer ve Motor sistemlerine sırasıyla 3, 4 ve 5 ile DOĞRU ORANTILI dağıtılacaktır. Güç çubuklarını ayarla.",
+            hint: "3k + 4k + 5k = 240 denkleminden önce 1 parçayı (k = 20) bul.",
+            feedbackOk: "Reaktör dengelendi! 12k = 240 → k = 20 olduğundan Kalkan: 60, Lazer: 80, Motor: 100 MW ayarlandı.",
+            feedbackBad: "Güç dengesiz! 12k = 240 ise k = 20'dir. Sırasıyla 60 MW, 80 MW ve 100 MW ayarlanmalıydı."
+        },
+        {
+            title: "Çekirdek Soğutma Sıvısı",
+            type: "choices",
+            options: [52, 65, 78, 90],
+            unit: "birim sıvı",
+            token: "❄️",
+            question: "130 birim soğutma sıvısı iki çekirdeğe 2 ve 3 ile TERS ORANTILI dağıtılacaktır. 1. çekirdeğe kaç birim sıvı gitmelidir?",
+            answer: 78,
+            hint: "Ters orantılı paylaştırmada k/2 + k/3 = 130 eşitliğini kullan.",
+            feedbackOk: "Çekirdek soğutuldu! 5k/6 = 130 → k = 156 bulunur. 1. çekirdek 156 ÷ 2 = 78 birim aldı.",
+            feedbackBad: "Çekirdek ısındı! Payda eşitlenirse 5k/6 = 130 → k = 156 bulunur. 1. çekirdek 156 ÷ 2 = 78 birim alır."
+        },
+        {
+            title: "Atmosfer Basınç Kalkanı",
+            type: "nodes",
+            maxNodes: 12,
+            iconOn: "🔋",
+            iconOff: "🪫",
+            unit: "aktif jeneratör",
+            question: "4 jeneratör kalkanı 15 saat çalıştırıyor. Güneş fırtınasında jeneratörlerin gücü yarıya düşerse, kalkanı yine 15 saat açık tutmak için toplam kaç jeneratör açmalısın?",
+            answer: 8,
+            hint: "Her bir jeneratörün gücü yarıya inerse aynı işi yapmak için jeneratör sayısı kaç katına çıkar?",
+            feedbackOk: "Kalkan güvende! Güç yarıya düştüğü için süreyi korumak adına 4 × 2 = 8 jeneratör açıldı.",
+            feedbackBad: "Kalkan çöktü! Güç yarıya düştüğü için süreyi sabit tutmak adına jeneratör sayısını 2 katına (8) çıkarmalıydın."
+        },
+        {
+            title: "Zaman Portalı Final Kilidi",
+            type: "slider",
+            min: 15, max: 40, step: 1, initial: 20,
+            unit: "Dakika",
+            token: "🌀",
+            question: "Portal 12 dakikada %40 şarj oluyor. Tam (%100) dolum süresini bul; bu işi 5 teknisyen yerine 6 teknisyen yaparsa portal kaç dakikada açılır?",
+            answer: 25,
+            hint: "Önce %100 süresini doğru orantıyla bul (30 dk), sonra teknisyen sayısını ters orantıyla uygula.",
+            feedbackOk: "Portal stabilize edildi! %100 dolum 5 teknisyenle 30 dk, 6 teknisyenle 5 × 30 ÷ 6 = 25 dk sürer.",
+            feedbackBad: "Portal kararsız! %40'ı 12 dk ise %100'ü 30 dk sürer (5 teknisyenle). 6 teknisyenle 5 × 30 ÷ 6 = 25 dk sürer."
+        },
+        {
+            title: "Mars Kolonisi Kroki Ölçeği",
+            type: "choices",
+            options: [50000, 250000, 500000, 5000000],
+            unit: "ölçek paydası",
+            token: "🪐",
+            question: "Gerçekte 45 km olan iki krater arası uzaklık, haritada 9 cm gösterildiğine göre haritanın ölçeğinin paydası kaçtır? (1 : ?)",
+            answer: 500000,
+            hint: "45 km'yi santimetreye çevir (5 sıfır ekle) ve 9 cm'ye böl.",
+            feedbackOk: "Radar kalibre edildi! 45 km = 4.500.000 cm'dir. 9 / 4.500.000 sadeleşirse 1 : 500.000 bulunur.",
+            feedbackBad: "Radar kalibrasyonu bozuk! 45 km = 4.500.000 cm'dir. 9 / 4.500.000 sadeleşirse ölçek 1 : 500.000 olur."
+        },
+        {
+            title: "Oksijen Üretim Modülleri",
+            type: "choices",
+            options: [480, 540, 600, 720],
+            unit: "tüp gaz",
+            token: "🧪",
+            question: "5 oksijen modülü 8 saatte 400 tüp gaz dolduruyor. 10 modül 6 saatte kaç tüp gaz doldurur?",
+            answer: 600,
+            hint: "Önce 1 modülün 1 saatte kaç tüp doldurduğunu bul: 400 ÷ (5 × 8).",
+            feedbackOk: "Oksijen depoları dolu! 1 modül 1 saatte 10 tüp doldurur; 10 × 6 × 10 = 600 tüp olur.",
+            feedbackBad: "Tüpler eksik doldu! 1 modül 1 saatte 10 tüp doldurur. 10 × 6 × 10 = 600 tüp olur."
+        },
+        {
+            title: "Yörünge Kargo Dengeleme",
+            type: "slider",
+            min: 60, max: 140, step: 10, initial: 80,
+            unit: "Ton Yük",
+            token: "🛰️",
+            question: "180 tonluk uzay kargosu iki mekiğe 4 ve 5 ile DOĞRU ORANTILI yüklenecektir. Büyük mekiğe kaç ton yük yüklenmelidir?",
+            answer: 100,
+            hint: "Toplam 9 parça (4k + 5k) 180 tona eşittir; büyük mekik 5 parça alır.",
+            feedbackOk: "Yörünge dengelendi! 9k = 180 → k = 20'dir. Büyük mekik 5 × 20 = 100 ton aldı.",
+            feedbackBad: "Yörünge dengesi bozuldu! 9k = 180 → k = 20'dir. Büyük mekik 5 × 20 = 100 ton almalıydı."
+        },
+        {
+            title: "Lazer Savunma Bataryası",
+            type: "slider",
+            min: 5, max: 40, step: 5, initial: 10,
+            unit: "Dakika",
+            token: "☄️",
+            question: "3 lazer kulesi 12 asteroiti 20 dakikada yok ediyor. 6 lazer kulesi 24 asteroiti kaç dakikada yok eder?",
+            answer: 20,
+            hint: "Hem kule sayısı 2 katına hem de asteroit sayısı 2 katına çıktı!",
+            feedbackOk: "Keskin zekâ! Kule sayısı 2 katına çıktığı için hız 2 kat arttı, hedef de 2 katına çıktığı için süre yine 20 dakika oldu.",
+            feedbackBad: "Süre değişmezdi! Kule sayısı 2 katına çıktığı için hız 2 kat artar, hedef sayısı da 2 katına çıktığı için süre yine 20 dakika olur."
+        },
+        {
+            title: "Kuantum Veri Aktarımı",
+            type: "choices",
+            options: [60, 120, 180, 240],
+            unit: "Terabayt",
+            token: "💾",
+            question: "360 Terabayt veri, 3 sunucuya 2, 3 ve 6 ile TERS ORANTILI olarak aktarılacaktır. En hızlı sunucu (2 ile ters orantılı olan) kaç Terabayt veri alır?",
+            answer: 180,
+            hint: "k/2 + k/3 + k/6 = 360 denkleminde paydaları 6'da eşitle.",
+            feedbackOk: "Veri aktarımı tamam! 6k/6 = 360 → k = 360 bulunur. En hızlı sunucu 360 ÷ 2 = 180 TB alır.",
+            feedbackBad: "Sunucu çöktü! (3k + 2k + k)/6 = 360 → k = 360 bulunur. En hızlı sunucu 360 ÷ 2 = 180 TB alır."
+        },
+        {
+            title: "Ay Üssü Güneş Tarlası",
+            type: "choices",
+            options: [300, 320, 360, 420],
+            unit: "kWh enerji",
+            token: "☀️",
+            question: "12 güneş paneli 5 saatte 300 kWh enerji üretiyor. 18 güneş paneli 4 saatte kaç kWh enerji üretir?",
+            answer: 360,
+            hint: "1 panelin 1 saatte ürettiği enerjiyi (300 ÷ 60 = 5 kWh) bulup 18 ve 4 ile çarp.",
+            feedbackOk: "Bataryalar doldu! 1 panel saatte 5 kWh üretir; 18 × 4 × 5 = 360 kWh olur.",
+            feedbackBad: "Enerji yetersiz! 1 panel saatte 5 kWh üretir; 18 × 4 × 5 = 360 kWh olur."
+        },
+        {
+            title: "Uydu Yörünge Haritası",
+            type: "slider",
+            min: 30, max: 150, step: 10, initial: 50,
+            unit: "Kilometre",
+            token: "📡",
+            question: "1 : 2.000.000 ölçekli uydu haritasında iki istasyon arası 4,5 cm ölçülüyor. Gerçek uzaklık kaç kilometredir?",
+            answer: 90,
+            hint: "4,5 × 2.000.000 cm sonucundan 5 sıfır silerek km'ye dönüştür.",
+            feedbackOk: "Koordinat kilitlendi! 4,5 × 2.000.000 = 9.000.000 cm = 90 km'dir.",
+            feedbackBad: "Koordinat sapması! 4,5 × 2.000.000 = 9.000.000 cm = 90 km'dir."
+        },
+        {
+            title: "Kriyojenik Uyku Kapsülleri",
+            type: "slider",
+            min: 40, max: 140, step: 10, initial: 60,
+            unit: "Birim Enerji",
+            token: "🧬",
+            question: "220 birimlik yaşam desteği 3 kapsüle 2, 4 ve 5 ile DOĞRU ORANTILI verilecektir. En fazla enerji alan kapsül kaç birim alır?",
+            answer: 100,
+            hint: "2k + 4k + 5k = 220 denkleminden k'yı bul ve 5 ile çarp.",
+            feedbackOk: "Kapsüller stabil! 11k = 220 → k = 20'dir. En büyük pay 5 × 20 = 100 birimdir.",
+            feedbackBad: "Kapsül uyarısı! 11k = 220 → k = 20'dir. En büyük pay 5 × 20 = 100 birimdir."
+        },
+        {
+            title: "Asteroid Maden Robotları",
+            type: "slider",
+            min: 8, max: 24, step: 1, initial: 12,
+            unit: "Gün",
+            token: "🤖",
+            question: "8 maden robotu bir damarı 15 günde kazıyor. 3 gün çalıştıktan sonra 2 robot arızalanırsa kalan işi diğer robotlar kaç günde bitirir?",
+            answer: 16,
+            hint: "İlk 3 günün işi bitti, geriye 8 robotun 12 günlük işi kaldı. Şimdi 6 robot bu işi kaç günde yapar?",
+            feedbackOk: "Kazı tamam! Kalan iş 8 × 12 = 96 birimdir; 6 robot 96 ÷ 6 = 16 günde tamamlar.",
+            feedbackBad: "Kazı süresi şaştı! Kalan iş 8 × 12 = 96 birimdir; 6 robot 96 ÷ 6 = 16 günde tamamlar."
+        },
+        {
+            title: "Işık Hızı İletişim Sinyali",
+            type: "choices",
+            options: [50, 60, 75, 90],
+            unit: "paket veri",
+            token: "📶",
+            question: "150 paket veri, 2 alıcıya 2 ve 3 ile TERS ORANTILI paylaştırılıyor. Küçük payı alan alıcı kaç paket veri alır?",
+            answer: 60,
+            hint: "k/2 + k/3 = 150 denkleminden k'yı bul, 3'e bölünen (k/3) daha küçük paydır.",
+            feedbackOk: "Sinyal iletildi! 5k/6 = 150 → k = 180 bulunur. Küçük pay 180 ÷ 3 = 60 pakettir.",
+            feedbackBad: "Paket kaybı! 5k/6 = 150 → k = 180 bulunur. Küçük pay 180 ÷ 3 = 60 pakettir."
+        }
+    ]
+];
+
+// ==========================================
+// 3. OYUN DURUMU VE AKIŞ MANTIĞI
+// ==========================================
+const ERAS_META = [
+    {
+        name: "1. ÇAĞ: ANTİK MISIR (M.Ö. 2500)",
+        bodyClass: "",
+        icon: "🏛️",
+        completeTitle: "Piramit Rampaları Tamamlandı!",
+        completeDesc: "Birim oran ve doğru orantı hesaplamaların sayesinde dev granit bloklar yerine oturdu. Zaman makinesi seni 15. yüzyıl Rönesans Floransa'sına ışınlıyor!"
+    },
+    {
+        name: "2. ÇAĞ: RÖNESANS FLORANSA (1495)",
+        bodyClass: "era-renaissance",
+        icon: "⚙️",
+        completeTitle: "Da Vinci Atölyesi Çalıştı!",
+        completeDesc: "Ters orantılı dişli çarklar ve su kanalları kusursuz işledi. Çekirdek kristalinin son parçası için 2150 yılındaki Uzay Kolonisi'ne sıçrıyorsun!"
+    },
+    {
+        name: "3. ÇAĞ: SİBER GELECEK (2150)",
+        bodyClass: "era-cyber",
+        icon: "🚀",
+        completeTitle: "Zaman Kristali Tamamen Onarıldı!",
+        completeDesc: "Ölçek, doğru ve ters orantıyı birleştirerek enerji kalkanlarını aktif ettin ve zaman portalını açtın. Günümüze başarıyla döndün Başmühendis!"
+    }
+];
+
+let gameState = {
+    era: 0,
+    qIndex: 0,
+    lives: 3,
+    score: 0,
+    totalCorrect: 0,
+    selectedQuestions: [],
+    userValue: null,
+    multiValues: [],
+    answered: false
+};
+
+function shuffleAndPick(arr, count) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, count);
+}
+
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function applyEraTheme(eraIdx) {
+    currentEraIndex = eraIdx;
+    document.body.className = ERAS_META[eraIdx].bodyClass;
+    document.getElementById('eraTitle').textContent = ERAS_META[eraIdx].name;
+    if (isMusicPlaying) startEraMusic();
+}
+
+function updateTopStats() {
+    document.getElementById('livesCount').textContent = gameState.lives;
+    document.getElementById('scoreCount').textContent = gameState.score;
+}
+
+function startGame() {
+    playSfx('click');
+    gameState = {
+        era: 0,
+        qIndex: 0,
+        lives: 3,
+        score: 0,
+        totalCorrect: 0,
+        selectedQuestions: QUESTION_POOLS.map(pool => shuffleAndPick(pool, 5)),
+        userValue: null,
+        multiValues: [],
+        answered: false
+    };
+    updateTopStats();
+    applyEraTheme(0);
+    showScreen('gameScreen');
+    renderQuestion();
+}
+
+function renderQuestion() {
+    const q = gameState.selectedQuestions[gameState.era][gameState.qIndex];
+    gameState.answered = false;
+
+    const totalDone = gameState.era * 5 + gameState.qIndex;
+    document.getElementById('progressFill').style.width = `${(totalDone / 15) * 100}%`;
+    document.getElementById('taskCounter').textContent = `Çağ ${gameState.era + 1}/3 — Görev ${gameState.qIndex + 1}/5`;
+    document.getElementById('mechanicBadge').textContent = `🔧 ${q.title}`;
+    document.getElementById('questionText').textContent = q.question;
+
+    const hintBox = document.getElementById('hintBox');
+    hintBox.classList.remove('visible');
+    hintBox.innerHTML = "";
+    const fbBox = document.getElementById('feedbackBox');
+    fbBox.className = "feedback-box";
+    fbBox.innerHTML = "";
+    document.getElementById('submitBtn').disabled = false;
+
+    const stage = document.getElementById('mechanismStage');
+    stage.innerHTML = "";
+
+    if (q.type === "slider") {
+        gameState.userValue = q.initial;
+        stage.innerHTML = `
+            <div class="visual-sim" id="visualSim"></div>
+            <div class="slider-box">
+                <div class="value-display" id="sliderValDisplay">${q.initial} ${q.unit}</div>
+                <div class="stepper-row">
+                    <button class="step-btn" onclick="adjustSlider(-${q.step})">−</button>
+                    <input type="range" id="mainSlider" min="${q.min}" max="${q.max}" step="${q.step}" value="${q.initial}" oninput="onSliderInput(this.value)">
+                    <button class="step-btn" onclick="adjustSlider(${q.step})">+</button>
+                </div>
+            </div>
+        `;
+        updateVisualSim(q, q.initial);
+    } else if (q.type === "nodes") {
+        gameState.userValue = 0;
+        let nodesHtml = `<div style="margin-bottom:10px; font-weight:700; color:var(--accent);" id="nodeCounterLabel">Seçilen: 0 ${q.unit}</div><div class="toggle-nodes">`;
+        for (let i = 0; i < q.maxNodes; i++) {
+            nodesHtml += `<button class="node-btn" onclick="toggleNode(this)" data-active="0">${q.iconOff}</button>`;
+        }
+        nodesHtml += `</div>`;
+        stage.innerHTML = nodesHtml;
+    } else if (q.type === "choices") {
+        gameState.userValue = null;
+        let choicesHtml = q.gear ? `<div class="visual-sim"><span class="gear-spin">⚙️</span><span style="font-weight:700;">Ana Mil Bağlantısı</span></div>` : `<div class="visual-sim"><span class="sim-token">${q.token || '⚙️'}</span></div>`;
+        choicesHtml += `<div class="choice-grid">`;
+        q.options.forEach(opt => {
+            choicesHtml += `<button class="choice-tile" onclick="selectChoice(this, ${opt})">${opt.toLocaleString('tr-TR')} ${q.unit}</button>`;
+        });
+        choicesHtml += `</div>`;
+        stage.innerHTML = choicesHtml;
+    } else if (q.type === "multi") {
+        gameState.multiValues = q.sliders.map(s => s.initial);
+        let multiHtml = `<div class="multi-slider-wrap">`;
+        q.sliders.forEach((s, idx) => {
+            multiHtml += `
+                <div class="sub-slider">
+                    <label><span>${s.label}</span><span id="multiVal_${idx}">${s.initial} MW</span></label>
+                    <input type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.initial}" oninput="onMultiInput(${idx}, this.value)">
+                </div>
+            `;
+        });
+        multiHtml += `</div>`;
+        stage.innerHTML = multiHtml;
+    }
+}
+
+function updateVisualSim(q, val) {
+    const sim = document.getElementById('visualSim');
+    if (!sim) return;
+    if (q.gear) {
+        const speed = Math.max(0.4, 4 - (val / 10));
+        sim.innerHTML = `<span class="gear-spin" style="animation-duration:${speed}s">⚙️</span><span style="font-weight:700;">Dönüş Hızı Simülasyonu</span>`;
+        return;
+    }
+    const count = Math.min(18, Math.max(1, Math.round((val / q.max) * 16)));
+    let tokens = "";
+    for (let i = 0; i < count; i++) {
+        tokens += `<span class="sim-token">${q.token || '✨'}</span>`;
+    }
+    sim.innerHTML = tokens;
+}
+
+function onSliderInput(val) {
+    const q = gameState.selectedQuestions[gameState.era][gameState.qIndex];
+    const num = Number(val);
+    gameState.userValue = num;
+    document.getElementById('sliderValDisplay').textContent = `${num} ${q.unit}`;
+    updateVisualSim(q, num);
+}
+
+function adjustSlider(delta) {
+    if (gameState.answered) return;
+    playSfx('click');
+    const slider = document.getElementById('mainSlider');
+    const nextVal = Math.min(Number(slider.max), Math.max(Number(slider.min), Number(slider.value) + delta));
+    slider.value = nextVal;
+    onSliderInput(nextVal);
+}
+
+function toggleNode(btn) {
+    if (gameState.answered) return;
+    playSfx('click');
+    const q = gameState.selectedQuestions[gameState.era][gameState.qIndex];
+    const isAct = btn.getAttribute('data-active') === '1';
+    if (isAct) {
+        btn.setAttribute('data-active', '0');
+        btn.classList.remove('active');
+        btn.textContent = q.iconOff;
+        gameState.userValue--;
+    } else {
+        btn.setAttribute('data-active', '1');
+        btn.classList.add('active');
+        btn.textContent = q.iconOn;
+        gameState.userValue++;
+    }
+    document.getElementById('nodeCounterLabel').textContent = `Seçilen: ${gameState.userValue} ${q.unit}`;
+}
+
+function selectChoice(btn, val) {
+    if (gameState.answered) return;
+    playSfx('click');
+    document.querySelectorAll('.choice-tile').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    gameState.userValue = val;
+}
+
+function onMultiInput(idx, val) {
+    const num = Number(val);
+    gameState.multiValues[idx] = num;
+    document.getElementById(`multiVal_${idx}`).textContent = `${num} MW`;
+}
+
+function showHint() {
+    playSfx('click');
+    const q = gameState.selectedQuestions[gameState.era][gameState.qIndex];
+    const hintBox = document.getElementById('hintBox');
+    hintBox.innerHTML = `<strong>📐 Mimarın Eskiz Defteri (İpucu):</strong> ${q.hint}`;
+    hintBox.classList.add('visible');
+}
+
+function checkAnswer() {
+    if (gameState.answered) return;
+    const q = gameState.selectedQuestions[gameState.era][gameState.qIndex];
+
+    if (q.type === "choices" && gameState.userValue === null) {
+        alert("Lütfen önce mekanizmaya takılacak bir seçenek belirle!");
+        return;
+    }
+
+    gameState.answered = true;
+    document.getElementById('submitBtn').disabled = true;
+
+    let isCorrect = false;
+    if (q.type === "multi") {
+        isCorrect = q.sliders.every((s, idx) => gameState.multiValues[idx] === s.answer);
+    } else {
+        isCorrect = Number(gameState.userValue) === Number(q.answer);
+    }
+
+    const fbBox = document.getElementById('feedbackBox');
+    if (isCorrect) {
+        playSfx('correct');
+        gameState.score += 20;
+        gameState.totalCorrect++;
+        updateTopStats();
+        fbBox.className = "feedback-box correct";
+        fbBox.innerHTML = `
+            <div><strong>✅ Mekanizma Çalıştı! (+20 Puan)</strong></div>
+            <div style="margin-top:6px;">${q.feedbackOk}</div>
+            <button class="next-btn" onclick="nextStep()">Sonraki Göreve Geç ➔</button>
+        `;
+    } else {
+        playSfx('wrong');
+        gameState.lives--;
+        updateTopStats();
+        fbBox.className = "feedback-box wrong";
+        const btnText = gameState.lives <= 0 ? "Sonucu Gör" : "Devam Et ➔";
+        fbBox.innerHTML = `
+            <div><strong>⚠️ Mekanizma Arızalandı! (-1 Zaman Enerjisi)</strong></div>
+            <div style="margin-top:6px;">${q.feedbackBad}</div>
+            <button class="next-btn" onclick="nextStep()">${btnText}</button>
+        `;
+    }
+}
+
+function nextStep() {
+    playSfx('click');
+    if (gameState.lives <= 0) {
+        finishGame(false);
+        return;
+    }
+
+    gameState.qIndex++;
+    if (gameState.qIndex < 5) {
+        renderQuestion();
+    } else {
+        if (gameState.era < 2) {
+            playSfx('era');
+            const meta = ERAS_META[gameState.era];
+            document.getElementById('transIcon').textContent = meta.icon;
+            document.getElementById('transTitle').textContent = meta.completeTitle;
+            document.getElementById('transDesc').textContent = meta.completeDesc;
+            showScreen('transitionScreen');
+        } else {
+            finishGame(true);
+        }
+    }
+}
+
+function proceedNextEra() {
+    playSfx('click');
+    gameState.era++;
+    gameState.qIndex = 0;
+    applyEraTheme(gameState.era);
+    showScreen('gameScreen');
+    renderQuestion();
+}
+
+function finishGame(won) {
+    document.getElementById('progressFill').style.width = won ? "100%" : document.getElementById('progressFill').style.width;
+    if (won) {
+        playSfx('era');
+        const meta = ERAS_META[2];
+        document.getElementById('endIcon').textContent = "🏆";
+        document.getElementById('endTitle').textContent = meta.completeTitle;
+        document.getElementById('endDesc').textContent = meta.completeDesc;
+    } else {
+        playSfx('wrong');
+        document.getElementById('endIcon').textContent = "⏳";
+        document.getElementById('endTitle').textContent = "Zaman Enerjin Tükendi!";
+        document.getElementById('endDesc').textContent = "Mekanizmalardaki hatalı oran hesaplamaları zaman makinesini kilitledi. Yeniden deneyerek farklı mühendislik görevleriyle kristali onarabilirsin!";
+    }
+    document.getElementById('finalScore').textContent = gameState.score;
+    document.getElementById('finalCorrect').textContent = `${gameState.totalCorrect} / 15`;
+    document.getElementById('finalLives').textContent = Math.max(0, gameState.lives);
+    showScreen('endScreen');
+}
+</script>
+</body>
+</html>
